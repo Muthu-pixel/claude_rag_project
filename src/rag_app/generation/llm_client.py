@@ -19,9 +19,9 @@ def find_claude() -> str:
     raise FileNotFoundError("claude executable not found")
 
 
-def ask_claude(prompt: str, context: str) -> str:
+def ask_llm(prompt: str, context: str) -> str:
     result = subprocess.run(
-        [find_claude(), "-p", prompt],
+        [find_claude(), "-p", "--tools", "", "--strict-mcp-config", "--system-prompt", prompt],
         input=context,
         capture_output=True,
         text=True,
